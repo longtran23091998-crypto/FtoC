@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Temperature Converter</title>
+    <style>
+        /* --- PHẦN CSS TRỰC QUAN, HIỆN ĐẠI --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .converter-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #b2dfdb;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            border-color: #00796b;
+            outline: none;
+        }
+
+        .result-box {
+            background-color: #f1f8e9;
+            border-left: 5px solid #689f38;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 18px;
+            color: #33691e;
+            font-weight: bold;
+        }
+
+        #outputCelsius {
+            color: #d84315;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="converter-card">
+    <h2>Ứng dụng Đổi Nhiệt Độ</h2>
+    <form onsubmit="return false;">
+        <div class="input-group">
+            <label for="inputFahrenheit">Độ Fahrenheit (°F)</label>
+            <!-- Khi gõ phím, hàm handleTemperatureInput sẽ được kích hoạt -->
+            <input id="inputFahrenheit" type="number" placeholder="Nhập độ F..." max="1000"
+       oninput="handleTemperatureInput(this.value)"
+       onchange="handleTemperatureInput(this.value)">
+        </div>
+        
+        <div class="result-box">
+            Kết quả Celsius: <span id="outputCelsius">0</span> °C
+        </div>
+    </form>
+</div>
+
+<script>
+    // ==========================================
+    // THỢ 1: HÀM LOGIC THUẦN TÚY (BUSINESS LOGIC)
+    // Nhiệm vụ duy nhất: Tính toán theo công thức và return kết quả số thực (浮動小数点数)
+    // ==========================================
+    function convertFahrenheitToCelsius(fahrenheit) {
+        let fValue = parseFloat(fahrenheit);
+        
+        // Edge Case: Nếu người dùng xóa hết chữ, fValue sẽ là NaN (Not a Number)
+        if (isNaN(fValue)) {
+            return 0; 
+        }
+        
+        let celsius = (fValue - 32) / 1.8;
+        
+        // Làm tròn lấy 2 chữ số thập phân cho giao diện đẹp, gọn gàng
+        return celsius.toFixed(2); 
+    }
+
+    // ==========================================
+    // THỢ 2: HÀM ĐIỀU KHIỂN GIAO DIỆN (EVENT HANDLER)
+    // Nhiệm vụ duy nhất: Bốc dữ liệu UI -> Gọi thợ tính toán -> Đổ kết quả ngược lại UI (DOM操作)
+    // ==========================================
+    function handleTemperatureInput(valNum) {
+        // 1. Gọi "Hộp đen" tính toán để lấy giá trị trả về (戻り値)
+        let celsiusResult = convertFahrenheitToCelsius(valNum);
+        
+        // 2. Thao tác DOM để cập nhật giao diện hiển thị cho người dùng
+        document.getElementById("outputCelsius").innerHTML = celsiusResult;
+    }
+</script>
+
+</body>
+</html>
